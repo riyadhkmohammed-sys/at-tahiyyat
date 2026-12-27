@@ -23,9 +23,11 @@
       --primary-fg: #FFFFFF;
       --gold: #B68A38;
       --gold-soft: rgba(182, 138, 56, 0.14);
+      --flame: #FF7A00;
+      --flame-soft: rgba(255, 122, 0, 0.14);
       --repeat: #1F7A5A;
       --danger: #C93B3B;
-      --tab-bg: rgba(255, 255, 255, 0.86);
+      --tab-bg: rgba(255, 255, 255, 0.88);
       --shadow: 0 8px 28px rgba(15, 42, 34, 0.06);
     }
 
@@ -42,9 +44,11 @@
         --primary-fg: #FFFFFF;
         --gold: #DFB766;
         --gold-soft: rgba(223, 183, 102, 0.16);
+        --flame: #FF9429;
+        --flame-soft: rgba(255, 148, 41, 0.18);
         --repeat: #34A47E;
         --danger: #E05C5C;
-        --tab-bg: rgba(19, 33, 29, 0.88);
+        --tab-bg: rgba(19, 33, 29, 0.90);
         --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
       }
     }
@@ -61,9 +65,11 @@
       --primary-fg: #FFFFFF;
       --gold: #DFB766;
       --gold-soft: rgba(223, 183, 102, 0.16);
+      --flame: #FF9429;
+      --flame-soft: rgba(255, 148, 41, 0.18);
       --repeat: #34A47E;
       --danger: #E05C5C;
-      --tab-bg: rgba(19, 33, 29, 0.88);
+      --tab-bg: rgba(19, 33, 29, 0.90);
       --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
 
@@ -100,13 +106,15 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
     .brand-icon {
@@ -126,7 +134,7 @@
 
     h1 {
       margin: 0;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.15;
@@ -136,6 +144,50 @@
       font-size: 12px;
       color: var(--muted);
       margin-top: 1px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Duolingo-style streak pill */
+    .streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 120ms ease, border-color 150ms ease, background 150ms ease;
+    }
+
+    .streak-pill:active {
+      transform: scale(0.95);
+    }
+
+    .streak-pill.lit {
+      background: var(--flame-soft);
+      border-color: var(--flame);
+      color: var(--flame);
+    }
+
+    .streak-pill .flame-icon {
+      font-size: 15px;
+      line-height: 1;
+      filter: grayscale(1) opacity(0.65);
+      transition: filter 150ms ease, transform 200ms ease;
+    }
+
+    .streak-pill.lit .flame-icon {
+      filter: none;
     }
 
     .icon-btn {
@@ -149,6 +201,80 @@
       place-items: center;
       cursor: pointer;
       font-size: 15px;
+    }
+
+    /* Compact 7-day Duolingo streak strip */
+    .streak-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .week-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .day-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .day-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .day-label.today {
+      color: var(--flame);
+    }
+
+    .day-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--surface-subtle);
+      color: var(--muted);
+      border: 1.5px solid transparent;
+    }
+
+    .day-circle.done {
+      background: var(--flame);
+      color: #fff;
+    }
+
+    .day-circle.today-pending {
+      border-color: var(--flame);
+      color: var(--flame);
+      background: var(--flame-soft);
+    }
+
+    .strip-meta {
+      text-align: right;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .strip-meta strong {
+      display: block;
+      font-size: 13px;
+      color: var(--text);
     }
 
     /* Segmented controls */
@@ -324,6 +450,12 @@
       background: var(--primary);
       color: var(--primary-fg);
       box-shadow: 0 6px 18px rgba(15, 76, 58, 0.22);
+    }
+
+    .btn-flame {
+      background: var(--flame);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(255, 122, 0, 0.25);
     }
 
     .btn-secondary {
@@ -505,6 +637,158 @@
       font-size: 14px;
     }
 
+    /* Streak & Daily Reminder Sheet (Modal) */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.48);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 60;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border-top-left-radius: 26px;
+      border-top-right-radius: 26px;
+      padding: 14px 20px calc(24px + env(safe-area-inset-bottom));
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.25);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border);
+      margin: 0 auto 14px;
+    }
+
+    .sheet-hero {
+      text-align: center;
+      padding: 6px 0 16px;
+    }
+
+    .hero-flame {
+      font-size: 46px;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .hero-count {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--flame);
+      line-height: 1.05;
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    .stat-box {
+      background: var(--surface-subtle);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .reminder-box {
+      background: var(--surface-subtle);
+      border-radius: 18px;
+      padding: 16px;
+      space-y: 10px;
+    }
+
+    .reminder-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+
+    .reminder-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 12px;
+      line-height: 1.45;
+    }
+
+    .time-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .time-input {
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .preset-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    /* Toast celebration */
+    .toast {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-120%);
+      background: var(--flame);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 26px rgba(255, 122, 0, 0.35);
+      z-index: 80;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
     /* Bottom iOS Tab Bar */
     .tab-bar {
       position: fixed;
@@ -564,6 +848,8 @@
   </style>
 </head>
 <body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <main class="container">
     <header>
       <div class="brand">
@@ -573,8 +859,24 @@
           <div class="subtitle" id="offline-status">Tashahhud Audio Companion</div>
         </div>
       </div>
-      <button id="theme-btn" class="icon-btn" aria-label="Toggle theme" title="Switch theme">◐</button>
+
+      <div class="header-actions">
+        <button id="streak-pill" class="streak-pill" aria-label="Streak and daily reminder">
+          <span class="flame-icon">🔥</span>
+          <span id="streak-count-hdr">0</span>
+        </button>
+        <button id="theme-btn" class="icon-btn" aria-label="Toggle theme" title="Switch theme">◐</button>
+      </div>
     </header>
+
+    <!-- Duolingo-style 7-day streak strip -->
+    <div id="streak-strip" class="streak-strip" role="button" tabindex="0" aria-label="Open streak and daily reminder settings">
+      <div class="week-dots" id="week-dots"></div>
+      <div class="strip-meta">
+        <strong id="strip-status">Start your streak</strong>
+        <span id="strip-reminder">🔔 Set reminder</span>
+      </div>
+    </div>
 
     <!-- VIEW 1: LISTEN (Audio-First) -->
     <section id="view-listen">
@@ -674,6 +976,62 @@
     </section>
   </main>
 
+  <!-- Streak & Daily Reminder Sheet -->
+  <div id="streak-modal" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-label="Streak and Daily Reminder">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+
+      <div class="sheet-hero">
+        <div class="hero-flame" id="hero-flame">🔥</div>
+        <div class="hero-count" id="hero-count">0 day streak</div>
+        <div class="hero-sub" id="hero-sub">Complete any listen or practice session today to light your flame!</div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-val" id="stat-current">0</div>
+          <div class="stat-lbl">Current</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="stat-best">0</div>
+          <div class="stat-lbl">Best Streak</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="stat-days">0</div>
+          <div class="stat-lbl">Total Days</div>
+        </div>
+      </div>
+
+      <div class="reminder-box">
+        <p class="reminder-title">🔔 Daily iPhone Notification</p>
+        <p class="reminder-desc">
+          Choose a daily practice time and tap below to add a repeating iPhone notification alert with a direct link back to this app.
+        </p>
+
+        <div class="time-row">
+          <label for="reminder-time" style="font-size:13px; font-weight:600;">Reminder time</label>
+          <input id="reminder-time" type="time" value="08:00" class="time-input" />
+        </div>
+
+        <div class="preset-row">
+          <button class="pill time-preset" data-time="06:30">6:30 AM</button>
+          <button class="pill time-preset" data-time="08:00">8:00 AM</button>
+          <button class="pill time-preset" data-time="13:00">1:00 PM</button>
+          <button class="pill time-preset" data-time="21:00">9:00 PM</button>
+        </div>
+
+        <button id="btn-add-ios-alert" class="btn btn-flame" style="width:100%;">
+          🔔 Add Daily iPhone Alert
+        </button>
+        <p id="reminder-saved-msg" class="hidden" style="font-size:12px; color:var(--repeat); margin:8px 0 0; text-align:center; font-weight:600;"></p>
+      </div>
+
+      <button id="btn-close-sheet" class="btn btn-secondary" style="width:100%; margin-top:12px; padding:12px;">
+        Done
+      </button>
+    </div>
+  </div>
+
   <!-- Bottom Tab Bar -->
   <nav class="tab-bar" aria-label="Main navigation">
     <div class="tab-inner">
@@ -742,9 +1100,9 @@
     const player = document.getElementById("player");
 
     let activeTab = "listen";
-    let listenPart = 0; // 0..3 or 'all'
-    let practicePart = 0; // 0..3 or 'all'
-    let practiceMode = "read"; // 'read' | 'hints' | 'recall'
+    let listenPart = 0;
+    let practicePart = 0;
+    let practiceMode = "read";
     let speed = 1.0;
     let runId = 0;
     let pauseTimer = null;
@@ -752,6 +1110,228 @@
     let wakeLock = null;
     let revealed = new Set();
 
+    // ---- STREAK & REMINDER ENGINE (Duolingo-style) ----
+    function dateKey(dateObj = new Date()) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function shiftDays(dateObj, delta) {
+      const copy = new Date(dateObj);
+      copy.setDate(copy.getDate() + delta);
+      return copy;
+    }
+
+    function loadStreakState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem("attahiyyat_streak_v1") || "{}");
+        return {
+          days: Array.isArray(raw.days) ? raw.days : [],
+          bestStreak: Number(raw.bestStreak) || 0,
+          reminderTime: raw.reminderTime || "08:00",
+          reminderSet: Boolean(raw.reminderSet)
+        };
+      } catch {
+        return { days: [], bestStreak: 0, reminderTime: "08:00", reminderSet: false };
+      }
+    }
+
+    let streakState = loadStreakState();
+
+    function saveStreakState() {
+      try {
+        localStorage.setItem("attahiyyat_streak_v1", JSON.stringify(streakState));
+      } catch {}
+    }
+
+    function computeStreak() {
+      const set = new Set(streakState.days);
+      const today = new Date();
+      const todayStr = dateKey(today);
+      const yestStr = dateKey(shiftDays(today, -1));
+      const practicedToday = set.has(todayStr);
+
+      let current = 0;
+      let cursor = practicedToday ? today : set.has(yestStr) ? shiftDays(today, -1) : null;
+      while (cursor && set.has(dateKey(cursor))) {
+        current += 1;
+        cursor = shiftDays(cursor, -1);
+      }
+
+      if (current > streakState.bestStreak) {
+        streakState.bestStreak = current;
+        saveStreakState();
+      }
+
+      return { current, practicedToday, totalDays: set.size, best: streakState.bestStreak };
+    }
+
+    function formatTime12h(hhmm) {
+      const [hStr, mStr] = (hhmm || "08:00").split(":");
+      const h = parseInt(hStr, 10);
+      const m = mStr || "00";
+      const ampm = h >= 12 ? "PM" : "AM";
+      const h12 = h % 12 === 0 ? 12 : h % 12;
+      return `${h12}:${m} ${ampm}`;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function recordPracticeToday() {
+      const todayStr = dateKey(new Date());
+      if (!streakState.days.includes(todayStr)) {
+        streakState.days.push(todayStr);
+        saveStreakState();
+        const stats = computeStreak();
+        renderStreakUI();
+        showToast(`🔥 ${stats.current}-day streak! Great job today!`);
+      } else {
+        renderStreakUI();
+      }
+    }
+
+    function renderStreakUI() {
+      const stats = computeStreak();
+      const pill = document.getElementById("streak-pill");
+      pill.classList.toggle("lit", stats.practicedToday);
+      document.getElementById("streak-count-hdr").textContent = stats.current;
+
+      // 7-day rolling strip (6 days ago -> today)
+      const dayLetters = ["S", "M", "T", "W", "T", "F", "S"];
+      const set = new Set(streakState.days);
+      const today = new Date();
+      const dotsEl = document.getElementById("week-dots");
+      dotsEl.innerHTML = Array.from({ length: 7 })
+        .map((_, idx) => {
+          const d = shiftDays(today, idx - 6);
+          const key = dateKey(d);
+          const isToday = idx === 6;
+          const done = set.has(key);
+          const cls = done ? "done" : isToday ? "today-pending" : "";
+          const glyph = done ? "✓" : isToday ? "🔥" : "";
+          return `
+            <div class="day-col">
+              <span class="day-label ${isToday ? "today" : ""}">${dayLetters[d.getDay()]}</span>
+              <span class="day-circle ${cls}">${glyph}</span>
+            </div>`;
+        })
+        .join("");
+
+      document.getElementById("strip-status").textContent = stats.practicedToday
+        ? `🔥 ${stats.current}-day streak`
+        : stats.current > 0
+        ? `Keep ${stats.current}-day streak!`
+        : "Start your streak";
+
+      document.getElementById("strip-reminder").textContent = streakState.reminderSet
+        ? `🔔 Daily · ${formatTime12h(streakState.reminderTime)}`
+        : "🔔 Set daily alert";
+
+      // Sheet values
+      document.getElementById("hero-count").textContent =
+        stats.current === 1 ? "1 day streak" : `${stats.current} day streak`;
+      document.getElementById("hero-sub").textContent = stats.practicedToday
+        ? "Today's practice is complete! Come back tomorrow to extend your streak."
+        : stats.current > 0
+        ? "Practice once today so you don't lose your streak!"
+        : "Complete any listen or practice session today to light your flame.";
+      document.getElementById("stat-current").textContent = stats.current;
+      document.getElementById("stat-best").textContent = stats.best;
+      document.getElementById("stat-days").textContent = stats.totalDays;
+      document.getElementById("reminder-time").value = streakState.reminderTime;
+    }
+
+    // Generate native recurring iOS Calendar (.ics) daily alert
+    function triggerDailyIosAlert() {
+      const timeVal = document.getElementById("reminder-time").value || "08:00";
+      streakState.reminderTime = timeVal;
+      streakState.reminderSet = true;
+      saveStreakState();
+      renderStreakUI();
+
+      const [hh, mm] = timeVal.split(":").map((n) => parseInt(n, 10));
+      const start = new Date();
+      start.setHours(hh, mm, 0, 0);
+      if (start.getTime() <= Date.now()) {
+        start.setDate(start.getDate() + 1);
+      }
+      const end = new Date(start.getTime() + 5 * 60 * 1000);
+
+      const pad = (n) => String(n).padStart(2, "0");
+      const fmtLocal = (d) =>
+        `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+
+      const appUrl = window.location.origin + window.location.pathname;
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//At-Tahiyyat//Daily Practice Reminder//EN",
+        "BEGIN:VEVENT",
+        `UID:attahiyyat-daily-${Date.now()}@app`,
+        `DTSTAMP:${fmtLocal(new Date())}`,
+        `DTSTART:${fmtLocal(start)}`,
+        `DTEND:${fmtLocal(end)}`,
+        "RRULE:FREQ=DAILY",
+        "SUMMARY:Practice At-Tahiyyat 🔥",
+        `DESCRIPTION:Keep your Tashahhud streak going! Open the app: ${appUrl}`,
+        `URL:${appUrl}`,
+        "BEGIN:VALARM",
+        "TRIGGER:PT0M",
+        "ACTION:DISPLAY",
+        "DESCRIPTION:Time to practice At-Tahiyyat 🔥",
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "at-tahiyyat-daily-reminder.ics";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+
+      const msg = document.getElementById("reminder-saved-msg");
+      msg.textContent = `Saved ${formatTime12h(timeVal)} daily alert — tap "Add" in Apple Calendar to activate!`;
+      msg.classList.remove("hidden");
+    }
+
+    // Modal open/close
+    const modal = document.getElementById("streak-modal");
+    const openStreakModal = () => {
+      renderStreakUI();
+      modal.classList.remove("hidden");
+    };
+    const closeStreakModal = () => modal.classList.add("hidden");
+
+    document.getElementById("streak-pill").addEventListener("click", openStreakModal);
+    document.getElementById("streak-strip").addEventListener("click", openStreakModal);
+    document.getElementById("btn-close-sheet").addEventListener("click", closeStreakModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeStreakModal();
+    });
+
+    document.querySelectorAll(".time-preset").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById("reminder-time").value = btn.dataset.time;
+      });
+    });
+
+    document.getElementById("btn-add-ios-alert").addEventListener("click", triggerDailyIosAlert);
+
+    // ---- REPS STORAGE ----
     let reps = (() => {
       try {
         return JSON.parse(localStorage.getItem("attahiyyat_reps") || "{}") || {};
@@ -941,6 +1521,7 @@
       if (myRun === runId) {
         stopAudio();
         setListenState("Completed ✓", "repeat");
+        recordPracticeToday();
       }
     }
 
@@ -1071,6 +1652,7 @@
       saveReps();
       renderPractice();
       renderListenCard();
+      recordPracticeToday();
     });
 
     // FULL TEXT VIEW
@@ -1098,10 +1680,11 @@
       });
     }
 
-    document.getElementById("btn-play-full").addEventListener("click", () => {
+    document.getElementById("btn-play-full").addEventListener("click", async () => {
       stopAudio();
       const myRun = ++runId;
-      playAudioSrc("./audio/full.mp3", myRun, false);
+      const ok = await playAudioSrc("./audio/full.mp3", myRun, false);
+      if (ok) recordPracticeToday();
     });
 
     // Service Worker registration for offline iPhone playback
@@ -1116,6 +1699,7 @@
       });
     }
 
+    renderStreakUI();
     renderListenCard();
     renderPractice();
     renderFullRef();
