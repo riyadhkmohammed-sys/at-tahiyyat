@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="At-Tahiyyat" />
+  <meta name="theme-color" content="#0F4C3A" />
+  <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>At-Tahiyyat</title>
+  <style>
+    :root {
+      --bg: #F6F4EF;
+      --surface: #FFFFFF;
+      --surface-subtle: #EFECE5;
+      --border: rgba(15, 76, 58, 0.12);
+      --text: #162420;
+      --muted: #5C6D67;
+      --primary: #0F4C3A;
+      --primary-soft: rgba(15, 76, 58, 0.10);
+      --primary-fg: #FFFFFF;
+      --gold: #B68A38;
+      --gold-soft: rgba(182, 138, 56, 0.14);
+      --repeat: #1F7A5A;
+      --danger: #C93B3B;
+      --tab-bg: rgba(255, 255, 255, 0.86);
+      --shadow: 0 8px 28px rgba(15, 42, 34, 0.06);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0B1412;
+        --surface: #13211D;
+        --surface-subtle: #1A2C27;
+        --border: rgba(230, 215, 180, 0.12);
+        --text: #F2EFE9;
+        --muted: #98ACA5;
+        --primary: #2D8A6B;
+        --primary-soft: rgba(45, 138, 107, 0.18);
+        --primary-fg: #FFFFFF;
+        --gold: #DFB766;
+        --gold-soft: rgba(223, 183, 102, 0.16);
+        --repeat: #34A47E;
+        --danger: #E05C5C;
+        --tab-bg: rgba(19, 33, 29, 0.88);
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0B1412;
+      --surface: #13211D;
+      --surface-subtle: #1A2C27;
+      --border: rgba(230, 215, 180, 0.12);
+      --text: #F2EFE9;
+      --muted: #98ACA5;
+      --primary: #2D8A6B;
+      --primary-soft: rgba(45, 138, 107, 0.18);
+      --primary-fg: #FFFFFF;
+      --gold: #DFB766;
+      --gold-soft: rgba(223, 183, 102, 0.16);
+      --repeat: #34A47E;
+      --danger: #E05C5C;
+      --tab-bg: rgba(19, 33, 29, 0.88);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(82px + env(safe-area-inset-bottom));
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 14px 18px 24px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    /* Segmented controls */
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      padding: 4px;
+      border-radius: 14px;
+      background: var(--surface-subtle);
+      margin-bottom: 14px;
+    }
+
+    .segmented.three {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 140ms ease, color 140ms ease, box-shadow 140ms ease;
+      position: relative;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .seg-btn.mastered::after {
+      content: "";
+      position: absolute;
+      top: 5px;
+      right: 6px;
+      width: 5px;
+      height: 5px;
+      border-radius: 99px;
+      background: var(--repeat);
+    }
+
+    /* Main Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .part-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--muted);
+      transition: all 150ms ease;
+    }
+
+    .badge.listening {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .badge.repeat {
+      background: var(--repeat);
+      color: #fff;
+    }
+
+    .arabic {
+      font-family: "Geeza Pro", "Amiri", "Traditional Arabic", "Noto Naskh Arabic", serif;
+      font-size: 28px;
+      line-height: 1.95;
+      text-align: right;
+      direction: rtl;
+      margin: 8px 0 14px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .translit {
+      font-size: 17px;
+      line-height: 1.55;
+      font-weight: 600;
+      margin: 0 0 10px;
+      color: var(--text);
+    }
+
+    .meaning {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Progress bar */
+    .progress-track {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      overflow: hidden;
+      margin-top: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--primary);
+      transition: width 90ms linear, background 150ms ease;
+    }
+
+    .progress-fill.repeat {
+      background: var(--repeat);
+    }
+
+    /* Audio primary controls */
+    .controls {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 16px;
+      padding: 15px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 100ms ease, opacity 120ms ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      box-shadow: 0 6px 18px rgba(15, 76, 58, 0.22);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid var(--danger);
+      padding: 12px;
+      width: 100%;
+    }
+
+    .settings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .speed-pills {
+      display: flex;
+      gap: 4px;
+    }
+
+    .pill {
+      border: 1px solid transparent;
+      background: var(--surface-subtle);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .toggle-wrap input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+
+    /* Practice word chips */
+    .words-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 8px 0 14px;
+    }
+
+    .word-chip {
+      font-size: 16px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 120ms ease;
+    }
+
+    .word-chip.plain {
+      background: transparent;
+      border-color: transparent;
+      padding: 4px 2px;
+      cursor: default;
+    }
+
+    .word-chip.hidden-word {
+      border-style: dashed;
+      color: var(--muted);
+      min-width: 54px;
+    }
+
+    .word-chip.revealed {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--text);
+    }
+
+    .rep-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: transparent;
+      transition: all 150ms ease;
+    }
+
+    .dot.filled {
+      background: var(--repeat);
+      border-color: var(--repeat);
+    }
+
+    /* Full reference list */
+    .ref-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ref-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .ref-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .mini-play {
+      border: none;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .install-banner {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(182, 138, 56, 0.3);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .install-banner strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    /* Bottom iOS Tab Bar */
+    .tab-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--tab-bg);
+      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: blur(22px);
+      border-top: 1px solid var(--border);
+      padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
+      z-index: 40;
+    }
+
+    .tab-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 0;
+      cursor: pointer;
+    }
+
+    .tab-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .round-text {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      min-height: 16px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-icon"><img src="./icons/icon-180.png" alt="At-Tahiyyat icon" /></div>
+        <div>
+          <h1>At-Tahiyyat</h1>
+          <div class="subtitle" id="offline-status">Tashahhud Audio Companion</div>
+        </div>
+      </div>
+      <button id="theme-btn" class="icon-btn" aria-label="Toggle theme" title="Switch theme">◐</button>
+    </header>
+
+    <!-- VIEW 1: LISTEN (Audio-First) -->
+    <section id="view-listen">
+      <div class="segmented" id="listen-parts">
+        <button class="seg-btn active" data-part="0">Part 1</button>
+        <button class="seg-btn" data-part="1">Part 2</button>
+        <button class="seg-btn" data-part="2">Part 3</button>
+        <button class="seg-btn" data-part="3">Part 4</button>
+        <button class="seg-btn" data-part="all">Full</button>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="part-label" id="listen-label">Part 1 of 4</span>
+          <span class="badge" id="listen-badge">Ready</span>
+        </div>
+        <p class="arabic" id="listen-arabic" lang="ar"></p>
+        <p class="translit" id="listen-translit"></p>
+        <p class="meaning" id="listen-meaning"></p>
+        <div class="progress-track">
+          <div class="progress-fill" id="listen-progress"></div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="btn-row">
+          <button id="btn-play" class="btn btn-primary">▶ Play</button>
+          <button id="btn-echo" class="btn btn-secondary">🔁 Echo 5×</button>
+        </div>
+
+        <button id="btn-stop" class="btn btn-danger hidden">■ Stop Playback</button>
+        <div class="round-text" id="round-text"></div>
+
+        <div class="settings-row">
+          <div class="speed-pills" id="speed-pills" role="group" aria-label="Playback speed">
+            <button class="pill" data-speed="0.75">0.75×</button>
+            <button class="pill" data-speed="0.9">0.9×</button>
+            <button class="pill active" data-speed="1.0">1.0×</button>
+            <button class="pill" data-speed="1.15">1.15×</button>
+          </div>
+          <label class="toggle-wrap">
+            <input type="checkbox" id="echo-pause" checked />
+            Echo pause
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: PRACTICE (Active Recall) -->
+    <section id="view-practice" class="hidden">
+      <div class="segmented" id="practice-parts">
+        <button class="seg-btn active" data-part="0">Part 1</button>
+        <button class="seg-btn" data-part="1">Part 2</button>
+        <button class="seg-btn" data-part="2">Part 3</button>
+        <button class="seg-btn" data-part="3">Part 4</button>
+        <button class="seg-btn" data-part="all">All</button>
+      </div>
+
+      <div class="segmented three" id="practice-modes">
+        <button class="seg-btn active" data-mode="read">Read</button>
+        <button class="seg-btn" data-mode="hints">Hints</button>
+        <button class="seg-btn" data-mode="recall">Recall</button>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="part-label" id="practice-label">Part 1 — Praising Allah</span>
+          <button class="mini-play" id="practice-hear">🔊 Hear</button>
+        </div>
+
+        <div id="practice-body"></div>
+
+        <div class="rep-bar">
+          <div>
+            <div style="font-size: 12px; color: var(--muted); margin-bottom: 5px;" id="rep-text">Mastery: 0 / 5</div>
+            <div class="dots" id="rep-dots"></div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button id="btn-reveal" class="pill hidden" style="padding:9px 12px;">Reveal</button>
+            <button id="btn-rep" class="btn btn-primary" style="padding:10px 16px; border-radius:12px; font-size:14px;">Recited +1</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: FULL TEXT & INSTALL -->
+    <section id="view-full" class="hidden">
+      <div style="margin-bottom:12px;">
+        <button id="btn-play-full" class="btn btn-primary" style="width:100%;">▶ Play Full Tashahhud</button>
+      </div>
+      <div class="ref-list" id="ref-list"></div>
+
+      <div class="install-banner" id="install-guide">
+        <strong>Install on your iPhone Home Screen</strong>
+        Open this page in <b>Safari</b>, tap the <b>Share</b> button (□↑) at the bottom, and choose <b>Add to Home Screen</b>. It will open full-screen with its own icon and work offline.
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Tab Bar -->
+  <nav class="tab-bar" aria-label="Main navigation">
+    <div class="tab-inner">
+      <button class="tab-btn active" data-tab="listen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        <span>Listen</span>
+      </button>
+      <button class="tab-btn" data-tab="practice">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        <span>Practice</span>
+      </button>
+      <button class="tab-btn" data-tab="full">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Full Text</span>
+      </button>
+    </div>
+  </nav>
+
+  <audio id="player" preload="auto" playsinline></audio>
+
+  <script>
+    const PARTS = [
+      {
+        title: "Part 1 — Praising Allah",
+        short: "Part 1 of 4",
+        audio: "./audio/part1.mp3",
+        arabic: "التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ",
+        translit: "At-Tahiyyaatu lillaahi was-Salawaatu wat-tayyibaatu",
+        words: ["At-Tahiyyaatu", "lillaahi", "was-Salawaatu", "wat-tayyibaatu"],
+        meaning: "All greetings, prayers, and pure words are due to Allah.",
+        pauseMs: 3800
+      },
+      {
+        title: "Part 2 — Peace upon the Prophet",
+        short: "Part 2 of 4",
+        audio: "./audio/part2.mp3",
+        arabic: "السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ",
+        translit: "Assalaamu 'alaika ayyuhan-nabiyyu wa rahmatullaahi wa barakaatuh",
+        words: ["Assalaamu", "'alaika", "ayyuhan-nabiyyu", "wa", "rahmatullaahi", "wa", "barakaatuh"],
+        meaning: "Peace be upon you, O Prophet, and the mercy of Allah and His blessings.",
+        pauseMs: 4800
+      },
+      {
+        title: "Part 3 — Peace upon us",
+        short: "Part 3 of 4",
+        audio: "./audio/part3.mp3",
+        arabic: "السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ",
+        translit: "Assalaamu 'alaynaa wa 'alaa 'ibaadillaahis-saaliheen",
+        words: ["Assalaamu", "'alaynaa", "wa", "'alaa", "'ibaadillaahis", "saaliheen"],
+        meaning: "Peace be upon us and upon the righteous servants of Allah.",
+        pauseMs: 4200
+      },
+      {
+        title: "Part 4 — The Shahadah",
+        short: "Part 4 of 4",
+        audio: "./audio/part4.mp3",
+        arabic: "أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+        translit: "Ash-hadu allaa ilaaha illallaah, wa ash-hadu anna Muhammadan 'abduhuu wa rasuuluh",
+        words: ["Ash-hadu", "allaa", "ilaaha", "illallaah,", "wa", "ash-hadu", "anna", "Muhammadan", "'abduhuu", "wa", "rasuuluh"],
+        meaning: "I bear witness that there is no deity worthy of worship except Allah, and I bear witness that Muhammad is His servant and Messenger.",
+        pauseMs: 5500
+      }
+    ];
+
+    const TARGET_REPS = 5;
+    const player = document.getElementById("player");
+
+    let activeTab = "listen";
+    let listenPart = 0; // 0..3 or 'all'
+    let practicePart = 0; // 0..3 or 'all'
+    let practiceMode = "read"; // 'read' | 'hints' | 'recall'
+    let speed = 1.0;
+    let runId = 0;
+    let pauseTimer = null;
+    let progressInterval = null;
+    let wakeLock = null;
+    let revealed = new Set();
+
+    let reps = (() => {
+      try {
+        return JSON.parse(localStorage.getItem("attahiyyat_reps") || "{}") || {};
+      } catch {
+        return {};
+      }
+    })();
+
+    function saveReps() {
+      try {
+        localStorage.setItem("attahiyyat_reps", JSON.stringify(reps));
+      } catch {}
+    }
+
+    // Wake Lock so iPhone screen stays awake during loops
+    async function requestWakeLock() {
+      try {
+        if ("wakeLock" in navigator) {
+          wakeLock = await navigator.wakeLock.request("screen");
+        }
+      } catch {}
+    }
+
+    function releaseWakeLock() {
+      try {
+        if (wakeLock) {
+          wakeLock.release();
+          wakeLock = null;
+        }
+      } catch {}
+    }
+
+    // Theme toggle
+    const savedTheme = (() => { try { return localStorage.getItem("attahiyyat_theme"); } catch { return null; } })();
+    if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+    document.getElementById("theme-btn").addEventListener("click", () => {
+      const curr = document.documentElement.getAttribute("data-theme");
+      const next = curr === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("attahiyyat_theme", next); } catch {}
+    });
+
+    // Hide install banner if already installed on iPhone Home Screen
+    if (window.navigator.standalone || window.matchMedia("(display-mode: standalone)").matches) {
+      document.getElementById("install-guide").classList.add("hidden");
+    }
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        ["listen", "practice", "full"].forEach((t) => {
+          document.getElementById("view-" + t).classList.toggle("hidden", t !== activeTab);
+        });
+        if (activeTab === "practice") renderPractice();
+      });
+    });
+
+    // LISTEN VIEW
+    function renderListenCard(idxOverride) {
+      const idx = idxOverride !== undefined ? idxOverride : listenPart === "all" ? 0 : listenPart;
+      const p = PARTS[idx];
+      document.getElementById("listen-label").textContent =
+        listenPart === "all" ? `Full Tashahhud · ${p.short}` : p.short;
+      document.getElementById("listen-arabic").textContent = p.arabic;
+      document.getElementById("listen-translit").textContent = p.translit;
+      document.getElementById("listen-meaning").textContent = p.meaning;
+
+      document.querySelectorAll("#listen-parts .seg-btn").forEach((btn) => {
+        const val = btn.dataset.part === "all" ? "all" : Number(btn.dataset.part);
+        btn.classList.toggle("active", val === listenPart);
+        btn.classList.toggle("mastered", (reps[val] || 0) >= TARGET_REPS);
+      });
+    }
+
+    function setListenState(label, tone) {
+      const badge = document.getElementById("listen-badge");
+      badge.textContent = label;
+      badge.className = "badge" + (tone ? " " + tone : "");
+    }
+
+    function stopAudio() {
+      runId += 1;
+      clearTimeout(pauseTimer);
+      clearInterval(progressInterval);
+      player.pause();
+      player.onended = null;
+      player.onerror = null;
+      player.ontimeupdate = null;
+      releaseWakeLock();
+      document.getElementById("btn-stop").classList.add("hidden");
+      document.getElementById("round-text").textContent = "";
+      const bar = document.getElementById("listen-progress");
+      bar.style.width = "0%";
+      bar.classList.remove("repeat");
+      setListenState("Ready", "");
+    }
+
+    function playAudioSrc(src, currentRun, updateBar = true) {
+      return new Promise((resolve) => {
+        if (currentRun !== runId) return resolve(false);
+        const bar = document.getElementById("listen-progress");
+        if (updateBar) {
+          bar.classList.remove("repeat");
+          bar.style.width = "0%";
+        }
+
+        player.src = src;
+        player.playbackRate = speed;
+
+        player.ontimeupdate = () => {
+          if (currentRun !== runId || !updateBar) return;
+          if (player.duration && isFinite(player.duration)) {
+            bar.style.width = Math.min(100, (player.currentTime / player.duration) * 100) + "%";
+          }
+        };
+        player.onended = () => {
+          player.ontimeupdate = null;
+          if (updateBar) bar.style.width = "100%";
+          resolve(currentRun === runId);
+        };
+        player.onerror = () => {
+          player.ontimeupdate = null;
+          resolve(false);
+        };
+
+        const pr = player.play();
+        if (pr && typeof pr.catch === "function") {
+          pr.catch(() => resolve(false));
+        }
+      });
+    }
+
+    function waitEchoPause(ms, currentRun) {
+      return new Promise((resolve) => {
+        if (currentRun !== runId) return resolve(false);
+        setListenState("Your turn — repeat", "repeat");
+        const bar = document.getElementById("listen-progress");
+        bar.classList.add("repeat");
+        bar.style.width = "100%";
+        const start = Date.now();
+        clearInterval(progressInterval);
+        progressInterval = setInterval(() => {
+          const pct = Math.max(0, 100 - ((Date.now() - start) / ms) * 100);
+          bar.style.width = pct + "%";
+        }, 60);
+
+        pauseTimer = setTimeout(() => {
+          clearInterval(progressInterval);
+          bar.style.width = "0%";
+          resolve(currentRun === runId);
+        }, ms);
+      });
+    }
+
+    async function startListenSession(loops) {
+      stopAudio();
+      const myRun = ++runId;
+      document.getElementById("btn-stop").classList.remove("hidden");
+      requestWakeLock();
+
+      const echoOn = document.getElementById("echo-pause").checked;
+      const list = listenPart === "all" ? [0, 1, 2, 3] : [listenPart];
+
+      for (let round = 1; round <= loops; round++) {
+        if (myRun !== runId) return;
+        document.getElementById("round-text").textContent =
+          loops > 1 ? `Round ${round} of ${loops}` : "";
+
+        for (const pIdx of list) {
+          renderListenCard(pIdx);
+          setListenState("Listening…", "listening");
+          const ok = await playAudioSrc(PARTS[pIdx].audio, myRun, true);
+          if (!ok) {
+            if (myRun === runId) stopAudio();
+            return;
+          }
+          if (echoOn) {
+            const scaled = Math.round(PARTS[pIdx].pauseMs / Math.max(0.75, speed));
+            const okPause = await waitEchoPause(scaled, myRun);
+            if (!okPause) return;
+          }
+        }
+      }
+
+      if (myRun === runId) {
+        stopAudio();
+        setListenState("Completed ✓", "repeat");
+      }
+    }
+
+    document.querySelectorAll("#listen-parts .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        stopAudio();
+        listenPart = btn.dataset.part === "all" ? "all" : Number(btn.dataset.part);
+        renderListenCard();
+      });
+    });
+
+    document.querySelectorAll("#speed-pills .pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        speed = parseFloat(btn.dataset.speed);
+        player.playbackRate = speed;
+        document.querySelectorAll("#speed-pills .pill").forEach((b) => b.classList.toggle("active", b === btn));
+      });
+    });
+
+    document.getElementById("btn-play").addEventListener("click", () => startListenSession(1));
+    document.getElementById("btn-echo").addEventListener("click", () => startListenSession(5));
+    document.getElementById("btn-stop").addEventListener("click", stopAudio);
+
+    // PRACTICE VIEW
+    function makeHint(word) {
+      const len = word.startsWith("'") ? 3 : 2;
+      if (word.length <= len + 1) return word[0] + "…";
+      return word.slice(0, len) + "···";
+    }
+
+    function renderWordList(pIdx, words) {
+      return words
+        .map((w, wIdx) => {
+          const key = `${pIdx}-${wIdx}`;
+          const isRev = revealed.has(key);
+          if (practiceMode === "read") {
+            return `<span class="word-chip plain">${w}</span>`;
+          }
+          if (isRev) {
+            return `<span class="word-chip revealed">${w}</span>`;
+          }
+          if (practiceMode === "hints") {
+            return `<button class="word-chip" data-key="${key}">${makeHint(w)}</button>`;
+          }
+          return `<button class="word-chip hidden-word" data-key="${key}">•••</button>`;
+        })
+        .join("");
+    }
+
+    function renderPractice() {
+      document.querySelectorAll("#practice-parts .seg-btn").forEach((btn) => {
+        const val = btn.dataset.part === "all" ? "all" : Number(btn.dataset.part);
+        btn.classList.toggle("active", val === practicePart);
+        btn.classList.toggle("mastered", (reps[val] || 0) >= TARGET_REPS);
+      });
+
+      document.querySelectorAll("#practice-modes .seg-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.mode === practiceMode);
+      });
+
+      document.getElementById("btn-reveal").classList.toggle("hidden", practiceMode === "read");
+
+      const body = document.getElementById("practice-body");
+      if (practicePart === "all") {
+        document.getElementById("practice-label").textContent = "Full Tashahhud";
+        body.innerHTML = PARTS.map(
+          (p, i) => `
+          <div style="padding:10px 0; ${i > 0 ? "border-top:1px solid var(--border);" : ""}">
+            <div style="font-size:12px; color:var(--muted); margin-bottom:4px;">${i + 1}. ${p.meaning}</div>
+            <div class="words-wrap" style="margin:0;">${renderWordList(i, p.words)}</div>
+          </div>`
+        ).join("");
+      } else {
+        const p = PARTS[practicePart];
+        document.getElementById("practice-label").textContent = p.title;
+        body.innerHTML = `
+          ${practiceMode === "read" ? `<p class="arabic" lang="ar">${p.arabic}</p>` : ""}
+          <div class="words-wrap">${renderWordList(practicePart, p.words)}</div>
+          <p class="meaning">${p.meaning}</p>
+        `;
+      }
+
+      body.querySelectorAll("button[data-key]").forEach((b) => {
+        b.addEventListener("click", () => {
+          revealed.add(b.dataset.key);
+          renderPractice();
+        });
+      });
+
+      const count = reps[practicePart] || 0;
+      document.getElementById("rep-text").textContent = `Mastery: ${Math.min(count, TARGET_REPS)} / ${TARGET_REPS}`;
+      document.getElementById("rep-dots").innerHTML = Array.from({ length: TARGET_REPS })
+        .map((_, i) => `<span class="dot ${i < count ? "filled" : ""}"></span>`)
+        .join("");
+    }
+
+    document.querySelectorAll("#practice-parts .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        practicePart = btn.dataset.part === "all" ? "all" : Number(btn.dataset.part);
+        revealed.clear();
+        renderPractice();
+      });
+    });
+
+    document.querySelectorAll("#practice-modes .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        practiceMode = btn.dataset.mode;
+        revealed.clear();
+        renderPractice();
+      });
+    });
+
+    document.getElementById("practice-hear").addEventListener("click", () => {
+      stopAudio();
+      const myRun = ++runId;
+      const src = practicePart === "all" ? "./audio/full.mp3" : PARTS[practicePart].audio;
+      playAudioSrc(src, myRun, false);
+    });
+
+    document.getElementById("btn-reveal").addEventListener("click", () => {
+      const list = practicePart === "all" ? [0, 1, 2, 3] : [practicePart];
+      list.forEach((pIdx) => PARTS[pIdx].words.forEach((_, wIdx) => revealed.add(`${pIdx}-${wIdx}`)));
+      renderPractice();
+    });
+
+    document.getElementById("btn-rep").addEventListener("click", () => {
+      reps[practicePart] = Math.min((reps[practicePart] || 0) + 1, TARGET_REPS);
+      saveReps();
+      renderPractice();
+      renderListenCard();
+    });
+
+    // FULL TEXT VIEW
+    function renderFullRef() {
+      const list = document.getElementById("ref-list");
+      list.innerHTML = PARTS.map(
+        (p, i) => `
+        <div class="ref-card">
+          <div class="ref-head">
+            <span class="part-label">${p.title}</span>
+            <button class="mini-play" data-play="${i}">▶ Hear</button>
+          </div>
+          <p class="arabic" lang="ar" style="font-size:24px; margin:4px 0 10px;">${p.arabic}</p>
+          <p class="translit" style="font-size:15px; margin-bottom:6px;">${p.translit}</p>
+          <p class="meaning" style="font-size:13px;">${p.meaning}</p>
+        </div>`
+      ).join("");
+
+      list.querySelectorAll("button[data-play]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          stopAudio();
+          const myRun = ++runId;
+          playAudioSrc(PARTS[Number(btn.dataset.play)].audio, myRun, false);
+        });
+      });
+    }
+
+    document.getElementById("btn-play-full").addEventListener("click", () => {
+      stopAudio();
+      const myRun = ++runId;
+      playAudioSrc("./audio/full.mp3", myRun, false);
+    });
+
+    // Service Worker registration for offline iPhone playback
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker
+          .register("./sw.js")
+          .then(() => {
+            document.getElementById("offline-status").textContent = "Ready offline · Audio Companion";
+          })
+          .catch(() => {});
+      });
+    }
+
+    renderListenCard();
+    renderPractice();
+    renderFullRef();
+  </script>
+</body>
+</html>
