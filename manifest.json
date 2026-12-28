@@ -1,7 +1,7 @@
 {
-  "name": "At-Tahiyyat — Audio Memorizer",
-  "short_name": "At-Tahiyyat",
-  "description": "Clean audio-first memorization companion for the Tashahhud (At-Tahiyyat).",
+  "name": "Tashahud",
+  "short_name": "Tashahud",
+  "description": "Clean audio-first memorization companion for Tashahud.",
   "start_url": "./",
   "display": "standalone",
   "orientation": "portrait",
