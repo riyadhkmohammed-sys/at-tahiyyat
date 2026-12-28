@@ -1,4 +1,4 @@
-const CACHE_NAME = "tashahud-v5";
+const CACHE_NAME = "tashahud-v6";
 const ASSETS = [
   "./",
   "./index.html",
@@ -28,13 +28,38 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  const req = event.request;
+  const isDoc =
+    req.mode === "navigate" ||
+    req.destination === "document" ||
+    req.url.endsWith("/") ||
+    req.url.endsWith(".html") ||
+    req.url.endsWith(".json");
+
+  if (isDoc) {
+    // Network-first for HTML & manifest so iPhone always gets latest UI immediately
+    event.respondWith(
+      fetch(req)
+        .then((response) => {
+          if (response && response.status === 200) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+          }
+          return response;
+        })
+        .catch(() => caches.match(req).then((cached) => cached || caches.match("./index.html")))
+    );
+    return;
+  }
+
+  // Cache-first for MP3 audio and icons
   event.respondWith(
-    caches.match(event.request).then((cached) => {
+    caches.match(req).then((cached) => {
       if (cached) return cached;
-      return fetch(event.request).then((response) => {
+      return fetch(req).then((response) => {
         if (response && response.status === 200 && response.type === "basic") {
           const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
         }
         return response;
       });
