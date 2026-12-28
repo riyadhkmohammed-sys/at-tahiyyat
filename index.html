@@ -820,11 +820,11 @@
 
     <!-- Part Selector -->
     <div class="segmented" id="part-tabs">
-      <button class="seg-btn active" data-part="0">Part 1</button>
+      <button class="seg-btn active" data-part="all">Full</button>
+      <button class="seg-btn" data-part="0">Part 1</button>
       <button class="seg-btn" data-part="1">Part 2</button>
       <button class="seg-btn" data-part="2">Part 3</button>
       <button class="seg-btn" data-part="3">Part 4</button>
-      <button class="seg-btn" data-part="all">Full</button>
     </div>
 
     <!-- Main Focused Card -->
@@ -885,6 +885,11 @@
         <div class="hero-flame">🔥</div>
         <div class="hero-count" id="hero-count">0 day streak</div>
         <div class="hero-sub" id="hero-sub">Complete any listen or practice session today to light your flame!</div>
+      </div>
+
+      <div style="margin-bottom:14px; text-align:center;">
+        <div id="modal-week-dots" class="week-dots" style="justify-content:center; gap:10px;"></div>
+        <div style="font-size:11px; color:var(--muted); margin-top:6px;">Tap any day above to check or restore it</div>
       </div>
 
       <div class="stat-grid">
@@ -977,7 +982,7 @@
     const TARGET_REPS = 5;
     const player = document.getElementById("player");
 
-    let activePart = 0; // 0..3 or 'all'
+    let activePart = "all"; // 'all' or 0..3
     let displayIdx = 0; // which part is currently displayed inside card
     let studyMode = "read"; // 'read' | 'hints' | 'recall'
     let speed = 1.0;
@@ -989,12 +994,16 @@
     let revealed = new Set();
 
     // ---- STREAK & REMINDER ENGINE ----
+    function localNoon(d = new Date()) {
+      return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12, 0, 0, 0);
+    }
+
     function dateKey(d = new Date()) {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
     function shiftDays(d, delta) {
-      const c = new Date(d);
+      const c = localNoon(d);
       c.setDate(c.getDate() + delta);
       return c;
     }
@@ -1002,8 +1011,11 @@
     function loadStreakState() {
       try {
         const raw = JSON.parse(localStorage.getItem("attahiyyat_streak_v1") || "{}");
+        const cleanDays = Array.isArray(raw.days)
+          ? Array.from(new Set(raw.days.filter((x) => typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x)))).sort()
+          : [];
         return {
-          days: Array.isArray(raw.days) ? raw.days : [],
+          days: cleanDays,
           bestStreak: Number(raw.bestStreak) || 0,
           reminderTime: raw.reminderTime || "08:00",
           reminderSet: Boolean(raw.reminderSet)
@@ -1021,7 +1033,7 @@
 
     function computeStreak() {
       const set = new Set(streakState.days);
-      const today = new Date();
+      const today = localNoon(new Date());
       const todayStr = dateKey(today);
       const yestStr = dateKey(shiftDays(today, -1));
       const practicedToday = set.has(todayStr);
@@ -1057,9 +1069,10 @@
     }
 
     function recordPracticeToday() {
-      const todayStr = dateKey(new Date());
+      const todayStr = dateKey(localNoon(new Date()));
       if (!streakState.days.includes(todayStr)) {
         streakState.days.push(todayStr);
+        streakState.days.sort();
         saveStreakState();
         const stats = computeStreak();
         renderStreakUI();
@@ -1067,6 +1080,17 @@
       } else {
         renderStreakUI();
       }
+    }
+
+    function toggleDayKey(key) {
+      const idx = streakState.days.indexOf(key);
+      if (idx >= 0) streakState.days.splice(idx, 1);
+      else {
+        streakState.days.push(key);
+        streakState.days.sort();
+      }
+      saveStreakState();
+      renderStreakUI();
     }
 
     function renderStreakUI() {
@@ -1077,21 +1101,38 @@
 
       const dayLetters = ["S", "M", "T", "W", "T", "F", "S"];
       const set = new Set(streakState.days);
-      const today = new Date();
-      document.getElementById("week-dots").innerHTML = Array.from({ length: 7 })
-        .map((_, idx) => {
-          const d = shiftDays(today, idx - 6);
-          const isToday = idx === 6;
-          const done = set.has(dateKey(d));
-          const cls = done ? "done" : isToday ? "today-pending" : "";
-          const glyph = done ? "✓" : isToday ? "🔥" : "";
-          return `
-            <div class="day-col">
-              <span class="day-label ${isToday ? "today" : ""}">${dayLetters[d.getDay()]}</span>
-              <span class="day-circle ${cls}">${glyph}</span>
-            </div>`;
-        })
-        .join("");
+      const today = localNoon(new Date());
+
+      const buildDots = (interactive) =>
+        Array.from({ length: 7 })
+          .map((_, idx) => {
+            const d = shiftDays(today, idx - 6);
+            const key = dateKey(d);
+            const isToday = idx === 6;
+            const done = set.has(key);
+            const cls = done ? "done" : isToday ? "today-pending" : "";
+            const glyph = done ? "✓" : isToday ? "🔥" : "";
+            if (interactive) {
+              return `
+                <button type="button" class="day-col" data-toggle-day="${key}" style="border:none; background:transparent; padding:0; cursor:pointer;">
+                  <span class="day-label ${isToday ? "today" : ""}">${dayLetters[d.getDay()]}</span>
+                  <span class="day-circle ${cls}" style="width:28px; height:28px; font-size:12px;">${glyph}</span>
+                </button>`;
+            }
+            return `
+              <div class="day-col">
+                <span class="day-label ${isToday ? "today" : ""}">${dayLetters[d.getDay()]}</span>
+                <span class="day-circle ${cls}">${glyph}</span>
+              </div>`;
+          })
+          .join("");
+
+      document.getElementById("week-dots").innerHTML = buildDots(false);
+      const modalDots = document.getElementById("modal-week-dots");
+      modalDots.innerHTML = buildDots(true);
+      modalDots.querySelectorAll("button[data-toggle-day]").forEach((btn) => {
+        btn.addEventListener("click", () => toggleDayKey(btn.dataset.toggleDay));
+      });
 
       document.getElementById("strip-status").textContent = stats.practicedToday
         ? `🔥 ${stats.current}-day streak`
@@ -1378,6 +1419,7 @@
             if (myRun === runId) stopAudio();
             return;
           }
+          recordPracticeToday();
           if (echoOn) {
             const scaled = Math.round(PARTS[pIdx].pauseMs / Math.max(0.75, speed));
             const okPause = await waitEcho(scaled, myRun);
