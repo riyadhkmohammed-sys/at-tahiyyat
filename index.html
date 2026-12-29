@@ -273,6 +273,16 @@
       background: var(--flame-soft);
     }
 
+    .day-circle.missed {
+      background: rgba(201, 59, 59, 0.14);
+      color: var(--danger);
+      border-color: rgba(201, 59, 59, 0.35);
+    }
+
+    .day-circle.future {
+      opacity: 0.45;
+    }
+
     .strip-meta {
       text-align: right;
       font-size: 11px;
@@ -1115,29 +1125,48 @@
       pill.classList.toggle("lit", stats.practicedToday);
       document.getElementById("streak-count-hdr").textContent = stats.current;
 
-      const dayLetters = ["S", "M", "T", "W", "T", "F", "S"];
+      const dayLetters = ["M", "T", "W", "T", "F", "S", "S"];
       const set = new Set(streakState.days);
       const today = localNoon(new Date());
+      const todayIdx = (today.getDay() + 6) % 7; // 0=Mon .. 6=Sun
+      const monday = shiftDays(today, -todayIdx);
 
       const buildDots = (interactive) =>
         Array.from({ length: 7 })
           .map((_, idx) => {
-            const d = shiftDays(today, idx - 6);
+            const d = shiftDays(monday, idx);
             const key = dateKey(d);
-            const isToday = idx === 6;
+            const isToday = idx === todayIdx;
+            const isFuture = idx > todayIdx;
+            const isPast = idx < todayIdx;
             const done = set.has(key);
-            const cls = done ? "done" : isToday ? "today-pending" : "";
-            const glyph = done ? "✓" : isToday ? "🔥" : "";
+
+            let cls = "";
+            let glyph = "";
+            if (done) {
+              cls = "done";
+              glyph = "✓";
+            } else if (isToday) {
+              cls = "today-pending";
+              glyph = "🔥";
+            } else if (isPast) {
+              cls = "missed";
+              glyph = "✕";
+            } else {
+              cls = "future";
+              glyph = "";
+            }
+
             if (interactive) {
               return `
-                <button type="button" class="day-col" data-toggle-day="${key}" style="border:none; background:transparent; padding:0; cursor:pointer;">
-                  <span class="day-label ${isToday ? "today" : ""}">${dayLetters[d.getDay()]}</span>
+                <button type="button" class="day-col" ${isFuture ? "disabled" : `data-toggle-day="${key}"`} style="border:none; background:transparent; padding:0; cursor:${isFuture ? "default" : "pointer"};">
+                  <span class="day-label ${isToday ? "today" : ""}">${dayLetters[idx]}</span>
                   <span class="day-circle ${cls}" style="width:28px; height:28px; font-size:12px;">${glyph}</span>
                 </button>`;
             }
             return `
               <div class="day-col">
-                <span class="day-label ${isToday ? "today" : ""}">${dayLetters[d.getDay()]}</span>
+                <span class="day-label ${isToday ? "today" : ""}">${dayLetters[idx]}</span>
                 <span class="day-circle ${cls}">${glyph}</span>
               </div>`;
           })
