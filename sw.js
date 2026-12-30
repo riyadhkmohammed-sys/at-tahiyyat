@@ -1,10 +1,10 @@
-const CACHE_NAME = "tashahud-v7";
+const CACHE_NAME = "tashahud-v8";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./icons/icon-180.png",
-  "./icons/icon-512.png",
+  "./icons/icon-180.png?v=8",
+  "./icons/icon-512.png?v=8",
   "./audio/part1.mp3",
   "./audio/part2.mp3",
   "./audio/part3.mp3",
